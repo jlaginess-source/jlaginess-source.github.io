@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aledo ISD – Bullying/Harassment Investigation Record</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black:   #0d0d0d;
+      --orange:  #E8600A;
+      --orange-light: #F4874A;
+      --orange-pale:  #FEF0E6;
+      --white:   #ffffff;
+      --gray-100: #F5F5F5;
+      --gray-200: #E8E8E8;
+      --gray-400: #9A9A9A;
+      --gray-700: #444;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 13px;
+      color: var(--black);
+      background: #f0f0f0;
+      padding: 24px 0 48px;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--white);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+    }
+
+    /* ── HEADER ─────────────────────────────── */
+    .header {
+      background: var(--black);
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      min-height: 110px;
+    }
+
+    .header-logo {
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 22px;
+      min-width: 120px;
+      flex-shrink: 0;
+    }
+
+    .bearcat-svg {
+      width: 80px;
+      height: 80px;
+      fill: var(--white);
+    }
+
+    .header-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 28px;
+      flex: 1;
+    }
+
+    .header-district {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange-light);
+      margin-bottom: 4px;
+    }
+
+    .header-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    .header-subtitle {
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--orange-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    .header-policy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px;
+      flex-shrink: 0;
+    }
+
+    .policy-badge {
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── INSTRUCTION BAR ────────────────────── */
+    .instruction-bar {
+      background: var(--orange-pale);
+      border-left: 5px solid var(--orange);
+      padding: 10px 28px;
+      font-style: italic;
+      color: var(--gray-700);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* ── BODY ───────────────────────────────── */
+    .form-body {
+      padding: 0 28px 32px;
+    }
+
+    /* ── SECTION ────────────────────────────── */
+    .section {
+      margin-top: 22px;
+    }
+
+    .section-header {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Oswald', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-header .section-num {
+      background: var(--orange);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── GRID ROWS ──────────────────────────── */
+    .field-grid {
+      display: grid;
+      gap: 0;
+      border: 1px solid var(--gray-200);
+      border-bottom: none;
+    }
+
+    .field-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    .field-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+    .field-grid.cols-1 { grid-template-columns: 1fr; }
+
+    .field-cell {
+      border-right: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0;
+    }
+
+    .field-cell:last-child { border-right: none; }
+
+    .field-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      padding: 6px 10px 2px;
+    }
+
+    .field-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 13px;
+      color: var(--black);
+      background: transparent;
+      padding: 4px 10px 8px;
+      line-height: 1.4;
+    }
+
+    .field-input:focus {
+      background: #fffbf5;
+    }
+
+    textarea.field-input {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    /* ── CHECKBOX ROWS ──────────────────────── */
+    .yesno-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border: 1px solid var(--gray-200);
+      border-bottom: none;
+      padding: 10px 14px;
+    }
+    .yesno-row:last-of-type { border-bottom: 1px solid var(--gray-200); }
+
+    .yesno-question {
+      flex: 1;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--gray-700);
+    }
+
+    .yesno-checks {
+      display: flex;
+      gap: 18px;
+      flex-shrink: 0;
+      padding-top: 1px;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .check-label input[type="checkbox"] {
+      accent-color: var(--orange);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    /* ── INVESTIGATION TABLE ────────────────── */
+    .interview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .interview-table th {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    .interview-table td {
+      border: 1px solid var(--gray-200);
+      padding: 2px 2px;
+      vertical-align: top;
+    }
+
+    .interview-table .role-cell {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      color: var(--gray-700);
+      padding: 8px 10px;
+      white-space: nowrap;
+      background: var(--gray-100);
+    }
+
+    .interview-table input[type="text"],
+    .interview-table textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 12px;
+      color: var(--black);
+      background: transparent;
+      padding: 6px 8px;
+    }
+
+    .interview-table textarea {
+      resize: vertical;
+      min-height: 46px;
+    }
+
+    .interview-table input:focus,
+    .interview-table textarea:focus {
+      background: #fffbf5;
+    }
+
+    /* ── PARENT TABLE ───────────────────────── */
+    .parent-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .parent-table th {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    .parent-table td {
+      border: 1px solid var(--gray-200);
+      padding: 2px;
+    }
+
+    .parent-table input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 12px;
+      padding: 8px;
+      background: transparent;
+    }
+
+    .parent-table input:focus { background: #fffbf5; }
+
+    /* ── REFERRED ROW ───────────────────────── */
+    .referred-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border: 1px solid var(--gray-200);
+      padding: 10px 14px;
+    }
+
+    .referred-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-700);
+    }
+
+    /* ── SIGNATURE SECTION ──────────────────── */
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--gray-200);
+      border-bottom: none;
+    }
+
+    .sig-cell {
+      border-right: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 8px 14px 16px;
+    }
+
+    .sig-cell:nth-child(2n) { border-right: none; }
+
+    .sig-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 18px;
+    }
+
+    .sig-line {
+      border-bottom: 2px solid var(--black);
+      margin-top: 8px;
+      height: 28px;
+    }
+
+    /* ── COMPLETION TABLE ───────────────────── */
+    .completion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--gray-200);
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .completion-cell {
+      border-right: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0;
+    }
+
+    .completion-cell:last-child { border-right: none; }
+
+    /* ── NOTES AREA ─────────────────────────── */
+    .notes-area {
+      border: 1px solid var(--gray-200);
+      border-top: none;
+    }
+
+    .notes-area textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 13px;
+      padding: 12px 14px;
+      min-height: 90px;
+      resize: vertical;
+      background: transparent;
+    }
+
+    .notes-area textarea:focus { background: #fffbf5; }
+
+    /* ── FOOTER ─────────────────────────────── */
+    .form-footer {
+      background: var(--black);
+      color: var(--gray-400);
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 28px;
+      margin-top: 0;
+    }
+
+    .form-footer span { color: var(--orange-light); }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .page { box-shadow: none; max-width: 100%; }
+      .field-input:focus, .interview-table input:focus,
+      .interview-table textarea:focus, .parent-table input:focus,
+      .notes-area textarea:focus { background: transparent; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-text">
+      <div class="header-district">Aledo Independent School District</div>
+      <div class="header-title">Bullying / Harassment<br>Investigation Record</div>
+      <div class="header-subtitle">and Summary</div>
+    </div>
+    <div class="header-policy">
+      <div class="policy-badge">Policy FFI</div>
+    </div>
+  </header>
+
+  <!-- INSTRUCTION BAR -->
+  <div class="instruction-bar">
+    Complete all sections. Attach Witness Statement forms as needed. Retain per district records policy.
+  </div>
+
+  <!-- FORM BODY -->
+  <div class="form-body">
+
+    <!-- SECTION 1 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        Intake &amp; Report Information
+      </div>
+
+      <div class="field-grid cols-4">
+        <div class="field-cell" style="grid-column: span 2;">
+          <div class="field-label">Campus</div>
+          <input class="field-input" type="text" name="campus">
+        </div>
+        <div class="field-cell" style="grid-column: span 2;">
+          <div class="field-label">Date of Report</div>
+          <input class="field-input" type="date" name="date_report">
+        </div>
+      </div>
+      <div class="field-grid cols-4">
+        <div class="field-cell" style="grid-column: span 2;">
+          <div class="field-label">Administrator Completing Report</div>
+          <input class="field-input" type="text" name="admin_name">
+        </div>
+        <div class="field-cell" style="grid-column: span 2;">
+          <div class="field-label">Title</div>
+          <input class="field-input" type="text" name="admin_title">
+        </div>
+      </div>
+      <div class="field-grid cols-4">
+        <div class="field-cell" style="grid-column: span 2;">
+          <div class="field-label">Person Reporting Bullying / Harassing Conduct</div>
+          <input class="field-input" type="text" name="reporter">
+        </div>
+        <div class="field-cell" style="grid-column: span 2;">
+          <div class="field-label">Relationship to Targeted Student</div>
+          <input class="field-input" type="text" name="relationship">
+        </div>
+      </div>
+      <div class="field-grid cols-4">
+        <div class="field-cell" style="grid-column: span 2;">
+          <div class="field-label">Date Investigation Started</div>
+          <input class="field-input" type="date" name="date_started">
+        </div>
+        <div class="field-cell" style="grid-column: span 2;">
+          <div class="field-label">Date Reported to Administrator</div>
+          <input class="field-input" type="date" name="date_reported">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        Investigation Interviews
+      </div>
+      <table class="interview-table">
+        <thead>
+          <tr>
+            <th style="width:120px;">Role</th>
+            <th>Student Name</th>
+            <th style="width:55px;">Grade</th>
+            <th style="width:70px;">ID #</th>
+            <th style="width:100px;">Date of Interview</th>
+            <th>Summary of Information Obtained</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="role-cell">Alleged Target (Victim)</td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+            <td><textarea></textarea></td>
+          </tr>
+          <tr>
+            <td class="role-cell">Alleged Perpetrator</td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+            <td><textarea></textarea></td>
+          </tr>
+          <tr>
+            <td class="role-cell">Witness 1</td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+            <td><textarea></textarea></td>
+          </tr>
+          <tr>
+            <td class="role-cell">Witness 2</td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+            <td><textarea></textarea></td>
+          </tr>
+          <tr>
+            <td class="role-cell">Witness 3</td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+            <td><textarea></textarea></td>
+          </tr>
+          <tr>
+            <td class="role-cell">Witness 4</td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+            <td><textarea></textarea></td>
+          </tr>
+          <tr>
+            <td class="role-cell">Witness 5</td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+            <td><textarea></textarea></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        Incident Details
+      </div>
+
+      <div class="field-grid cols-4">
+        <div class="field-cell" style="grid-column: span 2;">
+          <div class="field-label">Date(s) of Incident(s)</div>
+          <input class="field-input" type="text" placeholder="e.g. 01/15/2025">
+        </div>
+        <div class="field-cell" style="grid-column: span 2;">
+          <div class="field-label">Time(s)</div>
+          <input class="field-input" type="text">
+        </div>
+      </div>
+      <div class="field-grid cols-1">
+        <div class="field-cell">
+          <div class="field-label">Location(s)</div>
+          <input class="field-input" type="text">
+        </div>
+      </div>
+      <div class="field-grid cols-1">
+        <div class="field-cell">
+          <div class="field-label">Description of Incident(s) / Event(s)</div>
+          <textarea class="field-input" style="min-height:90px;"></textarea>
+        </div>
+      </div>
+
+      <div class="yesno-row" style="border-top:1px solid var(--gray-200); margin-top:10px;">
+        <div class="yesno-question">Was this incident previously reported to a district employee?</div>
+        <div class="yesno-checks">
+          <label class="check-label"><input type="checkbox"> Yes</label>
+          <label class="check-label"><input type="checkbox"> No</label>
+        </div>
+      </div>
+
+      <div class="field-grid cols-1" style="border-top:none;">
+        <div class="field-cell">
+          <div class="field-label">If yes — to whom, when, and what action was taken</div>
+          <textarea class="field-input" style="min-height:60px;"></textarea>
+        </div>
+      </div>
+
+      <div class="field-grid cols-1" style="margin-top:10px;">
+        <div class="field-cell">
+          <div class="field-label">Other Relevant Information (prior incidents, threats, context)</div>
+          <textarea class="field-input" style="min-height:70px;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        Investigation Findings
+      </div>
+
+      <div class="yesno-row" style="border-top:1px solid var(--gray-200);">
+        <div class="yesno-question">Do(es) the alleged incident(s) meet the definition of bullying per Policy FFI?</div>
+        <div class="yesno-checks">
+          <label class="check-label"><input type="checkbox"> Yes</label>
+          <label class="check-label"><input type="checkbox"> No</label>
+        </div>
+      </div>
+      <div class="yesno-row">
+        <div class="yesno-question">If yes — did the victim use reasonable self-defense?</div>
+        <div class="yesno-checks">
+          <label class="check-label"><input type="checkbox"> Yes</label>
+          <label class="check-label"><input type="checkbox"> No</label>
+        </div>
+      </div>
+      <div class="yesno-row" style="border-bottom:1px solid var(--gray-200);">
+        <div class="yesno-question">If the alleged incident(s) was not discrimination, prohibited harassment, dating violence, or retaliation and/or bullying, was it other improper conduct as defined by the Student Code of Conduct?</div>
+        <div class="yesno-checks">
+          <label class="check-label"><input type="checkbox"> Yes</label>
+          <label class="check-label"><input type="checkbox"> No</label>
+        </div>
+      </div>
+
+      <div class="field-grid cols-1" style="margin-top:10px;">
+        <div class="field-cell">
+          <div class="field-label">If bullying confirmed — specify reason(s)</div>
+          <textarea class="field-input" style="min-height:70px;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        Parent / Guardian Notification
+      </div>
+      <table class="parent-table">
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Parent / Guardian Name</th>
+            <th>Date(s) Notified</th>
+            <th>Method Notified (call/email/etc.)</th>
+            <th>Counseling Referral</th>
+            <th>Date Referred</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="date"></td><td><input type="text"></td><td><input type="text"></td><td><input type="date"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="date"></td><td><input type="text"></td><td><input type="text"></td><td><input type="date"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="date"></td><td><input type="text"></td><td><input type="text"></td><td><input type="date"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="date"></td><td><input type="text"></td><td><input type="text"></td><td><input type="date"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">6</span>
+        District Corrective Actions
+      </div>
+
+      <div class="referred-row">
+        <span class="referred-label">Referred for discipline?</span>
+        <label class="check-label"><input type="checkbox"> Yes</label>
+        <label class="check-label"><input type="checkbox"> No</label>
+      </div>
+
+      <div class="field-grid cols-1" style="margin-top:10px;">
+        <div class="field-cell">
+          <div class="field-label">Disciplinary action recommended (if yes)</div>
+          <textarea class="field-input" style="min-height:60px;"></textarea>
+        </div>
+      </div>
+      <div class="field-grid cols-1" style="margin-top:10px;">
+        <div class="field-cell">
+          <div class="field-label">Recommendations for eligible transfer</div>
+          <textarea class="field-input" style="min-height:60px;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 7 -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">7</span>
+        Completion &amp; Signatures
+      </div>
+
+      <div class="completion-grid">
+        <div class="completion-cell">
+          <div class="field-label" style="padding:6px 10px 2px;">Date Investigation Completed</div>
+          <input class="field-input" type="date">
+        </div>
+        <div class="completion-cell">
+          <div class="field-label" style="padding:6px 10px 2px;">Date Report Submitted to Superintendent / Designee</div>
+          <input class="field-input" type="date">
+        </div>
+        <div class="completion-cell">
+          <div class="field-label" style="padding:6px 10px 2px;">Investigating Administrator(s)</div>
+          <input class="field-input" type="text">
+        </div>
+      </div>
+
+      <div class="sig-grid" style="margin-top:14px;">
+        <div class="sig-cell">
+          <div class="sig-label">Investigator Signature</div>
+          <div class="sig-line"></div>
+        </div>
+        <div class="sig-cell">
+          <div class="sig-label">Principal Signature</div>
+          <div class="sig-line"></div>
+        </div>
+        <div class="sig-cell">
+          <div class="sig-label">Investigator Date</div>
+          <div class="sig-line"></div>
+        </div>
+        <div class="sig-cell">
+          <div class="sig-label">Principal Date</div>
+          <div class="sig-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADDITIONAL NOTES -->
+    <div class="section">
+      <div class="section-header">
+        Additional Notes / Administrator Comments
+      </div>
+      <div class="notes-area">
+        <textarea placeholder="Enter any additional notes or comments here…"></textarea>
+      </div>
+    </div>
+
+    <!-- WITNESS STATEMENT UPLOAD -->
+    <div class="section">
+      <div class="section-header">
+        Witness Statement Attachments
+      </div>
+      <div style="border:1px solid var(--gray-200); padding:16px 18px;">
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:8px;">
+          <label for="witness-upload" style="
+            display:inline-flex; align-items:center; gap:8px;
+            background:var(--orange); color:var(--white);
+            font-family:'Oswald',sans-serif; font-size:12px; font-weight:600;
+            letter-spacing:0.12em; text-transform:uppercase;
+            padding:9px 18px; cursor:pointer; transition: background 0.15s;
+          " onmouseover="this.style.background='#c9500a'" onmouseout="this.style.background='#E8600A'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload Witness Statements
+          </label>
+          <input id="witness-upload" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" style="display:none;" onchange="handleFiles(this.files)">
+          <span style="font-family:'Source Serif 4',serif; font-size:12px; color:var(--gray-400); font-style:italic;">
+            Accepted: PDF, JPG, PNG — will be merged into the downloaded PDF
+          </span>
+        </div>
+        <div id="file-list"></div>
+      </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:24px; padding-bottom:4px;">
+      <button onclick="window.print()" id="btn-print" style="
+        display:inline-flex; align-items:center; gap:8px;
+        background:transparent; color:#0d0d0d;
+        border:2px solid #0d0d0d;
+        font-family:'Oswald',sans-serif; font-size:12px; font-weight:600;
+        letter-spacing:0.12em; text-transform:uppercase;
+        padding:10px 22px; cursor:pointer;
+      " onmouseover="this.style.background='#0d0d0d';this.style.color='white'" onmouseout="this.style.background='transparent';this.style.color='#0d0d0d'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print Form Only
+      </button>
+      <button onclick="downloadMergedPDF()" id="btn-download" style="
+        display:inline-flex; align-items:center; gap:8px;
+        background:#E8600A; color:#ffffff;
+        border:2px solid #E8600A;
+        font-family:'Oswald',sans-serif; font-size:12px; font-weight:600;
+        letter-spacing:0.12em; text-transform:uppercase;
+        padding:10px 22px; cursor:pointer;
+      " onmouseover="this.style.background='#c9500a';this.style.borderColor='#c9500a'" onmouseout="this.style.background='#E8600A';this.style.borderColor='#E8600A'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        Download Complete PDF
+      </button>
+    </div>
+
+  </div><!-- /form-body -->
+
+  <!-- FOOTER -->
+  <div class="form-footer">
+    <span>Confidential — For Official Use Only</span>
+    <span>Aledo ISD · Policy FFI</span>
+  </div>
+
+</div><!-- /page -->
+
+<!-- Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
+<script>
+  const uploadedFiles = [];
+
+  function handleFiles(files) {
+    const list = document.getElementById('file-list');
+    // Add new files to our store
+    Array.from(files).forEach(f => {
+      if (!uploadedFiles.find(u => u.name === f.name && u.size === f.size)) {
+        uploadedFiles.push(f);
+      }
+    });
+    renderFileList(list);
+  }
+
+  function removeFile(idx) {
+    uploadedFiles.splice(idx, 1);
+    renderFileList(document.getElementById('file-list'));
+  }
+
+  function renderFileList(list) {
+    list.innerHTML = '';
+    uploadedFiles.forEach((file, idx) => {
+      const item = document.createElement('div');
+      item.style.cssText = 'display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eee;font-family:"Source Serif 4",serif;font-size:12px;color:#444;';
+      item.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E8600A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>${file.name}</span>
+        <span style="color:#9A9A9A;font-size:11px;">${(file.size/1024).toFixed(1)} KB</span>
+        <button onclick="removeFile(${idx})" style="margin-left:auto;background:none;border:none;cursor:pointer;color:#9A9A9A;font-size:16px;line-height:1;padding:0 4px;" title="Remove">&times;</button>
+      `;
+      list.appendChild(item);
+    });
+  }
+
+  async function downloadMergedPDF() {
+    const btn = document.getElementById('btn-download');
+    const origText = btn.innerHTML;
+    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Generating...';
+    btn.disabled = true;
+
+    try {
+      // 1. Hide buttons during capture
+      document.getElementById('btn-print').style.display = 'none';
+      btn.style.display = 'none';
+      document.getElementById('file-list').style.display = 'none';
+
+      // 2. Capture form as image via html2canvas
+      const canvas = await html2canvas(document.querySelector('.page'), {
+        scale: 2,
+        useCORS: true,
+        logging: false,
+        backgroundColor: '#ffffff'
+      });
+
+      // Restore buttons
+      document.getElementById('btn-print').style.display = '';
+      btn.style.display = '';
+      document.getElementById('file-list').style.display = '';
+
+      const formImgData = canvas.toDataURL('image/jpeg', 0.95);
+
+      // 3. Use pdf-lib to build the merged PDF
+      const { PDFDocument, rgb } = PDFLib;
+      const mergedPdf = await PDFDocument.create();
+
+      // Add form pages (split tall canvas into letter-size pages)
+      const pxPerInch = 96 * 2; // scale:2
+      const pageWidthPx = 8.5 * pxPerInch;
+      const pageHeightPx = 11 * pxPerInch;
+      const totalHeight = canvas.height;
+      const totalPages = Math.ceil(totalHeight / pageHeightPx);
+
+      for (let p = 0; p < totalPages; p++) {
+        const sliceY = p * pageHeightPx;
+        const sliceH = Math.min(pageHeightPx, totalHeight - sliceY);
+
+        // Slice the canvas
+        const sliceCanvas = document.createElement('canvas');
+        sliceCanvas.width = canvas.width;
+        sliceCanvas.height = sliceH;
+        const ctx = sliceCanvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, sliceCanvas.width, sliceH);
+        ctx.drawImage(canvas, 0, sliceY, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
+
+        const sliceData = sliceCanvas.toDataURL('image/jpeg', 0.95);
+        const sliceBytes = await fetch(sliceData).then(r => r.arrayBuffer());
+        const sliceImg = await mergedPdf.embedJpg(sliceBytes);
+
+        const page = mergedPdf.addPage([8.5 * 72, 11 * 72]);
+        const scale = Math.min((8.5 * 72) / sliceImg.width, (11 * 72) / (sliceImg.height));
+        const drawW = sliceImg.width * scale;
+        const drawH = sliceImg.height * scale;
+        page.drawImage(sliceImg, { x: 0, y: 11 * 72 - drawH, width: drawW, height: drawH });
+      }
+
+      // 4. Append each uploaded file
+      for (const file of uploadedFiles) {
+        const arrayBuf = await file.arrayBuffer();
+
+        if (file.type === 'application/pdf') {
+          // Embed full PDF pages
+          const donorPdf = await PDFDocument.load(arrayBuf, { ignoreEncryption: true });
+          const pageIndices = donorPdf.getPageIndices();
+          const copiedPages = await mergedPdf.copyPages(donorPdf, pageIndices);
+          copiedPages.forEach(pg => mergedPdf.addPage(pg));
+
+        } else if (file.type === 'image/jpeg' || file.type === 'image/jpg') {
+          const img = await mergedPdf.embedJpg(arrayBuf);
+          const page = mergedPdf.addPage([8.5 * 72, 11 * 72]);
+          const scale = Math.min((8.5 * 72) / img.width, (11 * 72) / img.height);
+          const drawW = img.width * scale;
+          const drawH = img.height * scale;
+          page.drawImage(img, { x: (8.5*72 - drawW)/2, y: (11*72 - drawH)/2, width: drawW, height: drawH });
+
+        } else if (file.type === 'image/png') {
+          const img = await mergedPdf.embedPng(arrayBuf);
+          const page = mergedPdf.addPage([8.5 * 72, 11 * 72]);
+          const scale = Math.min((8.5 * 72) / img.width, (11 * 72) / img.height);
+          const drawW = img.width * scale;
+          const drawH = img.height * scale;
+          page.drawImage(img, { x: (8.5*72 - drawW)/2, y: (11*72 - drawH)/2, width: drawW, height: drawH });
+        }
+      }
+
+      // 5. Download
+      const pdfBytes = await mergedPdf.save();
+      const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Aledo_ISD_Bullying_Investigation_Record.pdf';
+      a.click();
+      URL.revokeObjectURL(url);
+
+    } catch (err) {
+      console.error(err);
+      alert('Error generating PDF: ' + err.message);
+      document.getElementById('btn-print').style.display = '';
+      document.getElementById('file-list').style.display = '';
+    }
+
+    btn.innerHTML = origText;
+    btn.disabled = false;
+  }
+</script>
+
+<style>
+  @media print {
+    #btn-print, #btn-download, #file-list, label[for="witness-upload"], #witness-upload {
+      display: none !important;
+    }
+    @page { size: letter; margin: 0.5in; }
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; }
+  }
+</style>
+</body>
+</html>
